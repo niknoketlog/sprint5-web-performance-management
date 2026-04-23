@@ -12,14 +12,19 @@ import { HROfficerTimekeepingScreen } from "../screens/HROfficerTimekeepingScree
 import { ManagerDashboardScreen } from "../screens/ManagerDashboardScreen";
 import { ManagerTeamScreen } from "../screens/ManagerTeamScreen";
 import { ManagerTimekeepingScreen } from "../screens/ManagerTimekeepingScreen";
+import { HROfficerPerformanceScreen } from "../screens/HROfficerPerformanceScreen";
 import { ApplicantDashboardScreen } from "../screens/ApplicantDashboardScreen";
 import { ApplicantJobsScreen } from "../screens/ApplicantJobsScreen";
 import { ApplicantApplicationsScreen } from "../screens/ApplicantApplicationsScreen";
 import { SystemAdminDashboardScreen } from "../screens/SystemAdminDashboardScreen";
 import { SystemAdminUsersScreen } from "../screens/SystemAdminUsersScreen";
 import { SystemAdminBillingScreen } from "../screens/SystemAdminBillingScreen";
+import { SystemAdminPerformanceScreen } from "../screens/SystemAdminPerformanceScreen";
 import { SystemAdminAuditLogsScreen } from "../screens/SystemAdminAuditLogsScreen";
 import { EmployeeTimekeepingScreen } from "../screens/EmployeeTimekeepingScreen";
+import { EmployeePerformanceScreen } from "../screens/EmployeePerformanceScreen";
+import { ManagerPerformanceScreen } from "../screens/ManagerPerformanceScreen";
+import { ManagerPerformanceReviewScreen } from "../screens/ManagerPerformanceReviewScreen";
 
 type SessionParam = { session: { name: string; role: string; email: string } };
 
@@ -31,16 +36,20 @@ export type RootStackParamList = {
   // Employee
   EmployeeDashboard: SessionParam;
   EmployeeTimekeeping: SessionParam;
+  EmployeePerformance: SessionParam;
 
   // Manager
   ManagerDashboard: SessionParam;
   ManagerTeam: SessionParam;
   ManagerTimekeeping: SessionParam;
+  ManagerPerformance: SessionParam;
+  ManagerPerformanceReview: { session: any, employee: any }; // Special params for review
 
   // HR Officer
   HROfficerDashboard: SessionParam;
   HROfficerRecruitment: SessionParam;
   HROfficerTimekeeping: SessionParam;
+  HROfficerPerformance: SessionParam;
 
   // Applicant
   ApplicantDashboard: SessionParam;
@@ -51,6 +60,7 @@ export type RootStackParamList = {
   SystemAdminDashboard: SessionParam;
   SystemAdminUsers: SessionParam;
   SystemAdminBilling: SessionParam;
+  SystemAdminPerformance: SessionParam;
   SystemAdminAuditLogs: SessionParam;
 };
 
@@ -72,16 +82,20 @@ export function AppNavigator() {
         {/* Employee */}
         <Stack.Screen name="EmployeeDashboard" component={EmployeeDashboardScreen} />
         <Stack.Screen name="EmployeeTimekeeping" component={EmployeeTimekeepingScreen} />
+        <Stack.Screen name="EmployeePerformance" component={EmployeePerformanceScreen} />
 
         {/* Manager */}
         <Stack.Screen name="ManagerDashboard" component={ManagerDashboardScreen} />
         <Stack.Screen name="ManagerTeam" component={ManagerTeamScreen} />
         <Stack.Screen name="ManagerTimekeeping" component={ManagerTimekeepingScreen} />
+        <Stack.Screen name="ManagerPerformance" component={ManagerPerformanceScreen} />
+        <Stack.Screen name="ManagerPerformanceReview" component={ManagerPerformanceReviewScreen} />
 
         {/* HR Officer */}
         <Stack.Screen name="HROfficerDashboard" component={HROfficerDashboardScreen} />
         <Stack.Screen name="HROfficerRecruitment" component={HROfficerRecruitmentScreen} />
         <Stack.Screen name="HROfficerTimekeeping" component={HROfficerTimekeepingScreen} />
+        <Stack.Screen name="HROfficerPerformance" component={HROfficerPerformanceScreen} />
 
         {/* Applicant */}
         <Stack.Screen name="ApplicantDashboard" component={ApplicantDashboardScreen} />
@@ -92,6 +106,7 @@ export function AppNavigator() {
         <Stack.Screen name="SystemAdminDashboard" component={SystemAdminDashboardScreen} />
         <Stack.Screen name="SystemAdminUsers" component={SystemAdminUsersScreen} />
         <Stack.Screen name="SystemAdminBilling" component={SystemAdminBillingScreen} />
+        <Stack.Screen name="SystemAdminPerformance" component={SystemAdminPerformanceScreen} />
         <Stack.Screen name="SystemAdminAuditLogs" component={SystemAdminAuditLogsScreen} />
       </Stack.Navigator>
     </NavigationContainer>

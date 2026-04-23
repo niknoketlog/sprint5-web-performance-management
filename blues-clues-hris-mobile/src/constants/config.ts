@@ -5,15 +5,18 @@ export const MENU_CONFIG: Record<UserRole, { name: string; label: string }[]> = 
     { name: "Dashboard", label: "Dashboard" },
     { name: "Timekeeping", label: "Timekeeping" },
     { name: "Recruitment", label: "Recruitment" },
+    { name: "Performance", label: "Performance" },
   ],
   manager: [
     { name: "Dashboard", label: "Dashboard" },
     { name: "Timekeeping", label: "Timekeeping Logs" },
     { name: "Team", label: "Team" },
+    { name: "Performance", label: "Team Performance" },
   ],
   employee: [
     { name: "Dashboard", label: "Dashboard" },
     { name: "Timekeeping", label: "Timekeeping" },
+    { name: "Performance", label: "Performance" },
   ],
   applicant: [
     { name: "Dashboard", label: "Dashboard" },
@@ -25,12 +28,14 @@ export const MENU_CONFIG: Record<UserRole, { name: string; label: string }[]> = 
     { name: "Users", label: "Users" },
     { name: "AuditLogs", label: "Audit Logs" },
     { name: "Billing", label: "Billing" },
+    { name: "Performance", label: "Performance Settings" },
   ],
   admin: [
     { name: "Dashboard", label: "Dashboard" },
     { name: "Users", label: "Users" },
     { name: "AuditLogs", label: "Audit Logs" },
     { name: "Billing", label: "Billing" },
+    { name: "Performance", label: "Performance Settings" },
   ],
 };
 
@@ -48,8 +53,8 @@ export const SEARCH_PLACEHOLDERS: Record<UserRole, string> = {
   manager: "Search timekeeping logs...",
   employee: "Search...",
   applicant: "Search jobs...",
-  system_admin: "Search...",
-  admin: "Search...",
+  system_admin: "Search audit logs or users...",
+  admin: "Search audit logs or users...",
 };
 
 export const APP_NAME = "Blue's Clues";

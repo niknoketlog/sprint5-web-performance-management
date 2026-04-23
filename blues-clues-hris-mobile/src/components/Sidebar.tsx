@@ -41,9 +41,9 @@ export const Sidebar = ({ role, userName, email = "", activeScreen, navigation }
   const SCREEN_MAP: Partial<Record<UserRole, Record<string, string>>> = {
     system_admin: { Dashboard: "SystemAdminDashboard", Users: "SystemAdminUsers", Billing: "SystemAdminBilling", AuditLogs: "SystemAdminAuditLogs" },
     admin:        { Dashboard: "SystemAdminDashboard", Users: "SystemAdminUsers", Billing: "SystemAdminBilling", AuditLogs: "SystemAdminAuditLogs" },
-    manager:      { Dashboard: "ManagerDashboard", Timekeeping: "ManagerTimekeeping", Team: "ManagerTeam" },
+    manager:      { Dashboard: "ManagerDashboard", Timekeeping: "ManagerTimekeeping", Team: "ManagerTeam", Performance: "ManagerPerformance" },
     hr:           { Dashboard: "HROfficerDashboard", Timekeeping: "HROfficerTimekeeping", Recruitment: "HROfficerRecruitment" },
-    employee:     { Dashboard: "EmployeeDashboard", Timekeeping: "EmployeeTimekeeping" },
+    employee:     { Dashboard: "EmployeeDashboard", Timekeeping: "EmployeeTimekeeping", Performance: "EmployeePerformance" },
     applicant:    { Dashboard: "ApplicantDashboard", Jobs: "ApplicantJobs", Applications: "ApplicantApplications" },
   };
 
@@ -97,6 +97,8 @@ export const Sidebar = ({ role, userName, email = "", activeScreen, navigation }
         );
       case "Profile":
         return <Ionicons name="person-outline" size={17} color={color} />;
+      case "Performance":
+        return <Ionicons name="bar-chart-outline" size={17} color={color} />;
       default:
         return <Feather name="circle" size={16} color={color} />;
     }

@@ -255,6 +255,13 @@ export function ManagerDashboardScreen() {
                 <Text style={styles.quickTitle}>Team Directory →</Text>
                 <Text style={styles.quickSub}>View all team members and their status.</Text>
               </Pressable>
+              <Pressable
+                style={[styles.quickCard, { backgroundColor: "#F0F9FF", borderColor: "#BAE6FD" }]}
+                onPress={() => navigation.replace("ManagerPerformance", { session })}
+              >
+                <Text style={[styles.quickTitle, { color: "#0369A1" }]}>Team Performance →</Text>
+                <Text style={styles.quickSub}>Track goals and review direct reports.</Text>
+              </Pressable>
             </View>
 
             {error ? (
