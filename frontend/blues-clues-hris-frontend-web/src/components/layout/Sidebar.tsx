@@ -47,10 +47,11 @@ type PersonaType = "applicant" | "employee" | "hr" | "manager" | "admin" | "syst
 
 const MENU_CONFIG: Record<PersonaType, { name: string; href: string; icon: any }[]> = {
   manager: [
-    { name: "Dashboard", href: "/manager", icon: LayoutDashboard },
-    { name: "Team", href: "/manager/team", icon: Users },
+    { name: "Dashboard",   href: "/manager",             icon: LayoutDashboard },
+    { name: "Team",        href: "/manager/team",        icon: Users },
     { name: "Timekeeping", href: "/manager/timekeeping", icon: Clock },
-    { name: "Approvals", href: "/manager/approvals", icon: ClipboardCheck },
+    { name: "Approvals",   href: "/manager/approvals",   icon: ClipboardCheck },
+    { name: "Performance", href: "/manager/performance", icon: BarChart },
   ],
   applicant: [
     { name: "Dashboard", href: "/applicant/dashboard", icon: LayoutDashboard },
@@ -62,6 +63,7 @@ const MENU_CONFIG: Record<PersonaType, { name: string; href: string; icon: any }
     { name: "Timekeeping", href: "/employee/timekeeping",  icon: Clock },
     { name: "My Profile",  href: "/employee/profile",      icon: Users },
     { name: "Documents",   href: "/employee/documents",    icon: FileCheck },
+    { name: "Performance", href: "/employee/performance",  icon: BarChart },
   ],
   hr: [
     { name: "Dashboard",    href: "/hr",              icon: LayoutDashboard },
@@ -76,12 +78,13 @@ const MENU_CONFIG: Record<PersonaType, { name: string; href: string; icon: any }
     { name: "Users", href: "/admin/users", icon: Users },
   ],
   "system-admin": [
-    { name: "Dashboard",      href: "/system-admin",                  icon: LayoutDashboard },
-    { name: "Users",          href: "/system-admin/users",            icon: Users },
-    { name: "Timekeeping",    href: "/system-admin/timekeeping",      icon: Clock },
-    { name: "Subscriptions",  href: "/system-admin/subscriptions",    icon: DollarSign },
-    { name: "Audit Logs",     href: "/system-admin/audit-logs",       icon: ScrollText },
-    { name: "Global Settings", href: "/system-admin/settings",        icon: ClipboardCheck },
+    { name: "Dashboard",      href: "/system-admin",                         icon: LayoutDashboard },
+    { name: "Users",          href: "/system-admin/users",                   icon: Users },
+    { name: "Timekeeping",    href: "/system-admin/timekeeping",             icon: Clock },
+    { name: "Subscriptions",  href: "/system-admin/subscriptions",           icon: DollarSign },
+    { name: "Audit Logs",     href: "/system-admin/audit-logs",              icon: ScrollText },
+    { name: "Perf. Settings", href: "/system-admin/performance-settings",    icon: BarChart },
+    { name: "Global Settings", href: "/system-admin/settings",               icon: ClipboardCheck },
   ],
 };
 

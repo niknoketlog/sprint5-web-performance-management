@@ -441,7 +441,7 @@ export default function HRDashboardPage() {
                 <th className="px-5 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className=”divide-y divide-border”>
+            <tbody className="divide-y divide-border">
               {tableRows}
             </tbody>
           </table>
