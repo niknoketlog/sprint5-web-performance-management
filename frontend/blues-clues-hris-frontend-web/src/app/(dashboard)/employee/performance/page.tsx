@@ -3,7 +3,7 @@
 import { useState } from "react";
 import {
   Target, CheckCircle2, Clock, Medal,
-  Plus, Star, Download, FileText, Check,
+  Plus, Star, Download, FileText, Check, Upload,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -160,7 +160,7 @@ export default function EmployeePerformancePage() {
 
   const [newGoal, setNewGoal] = useState({
     title: "", category: "FINANCIAL" as BSCCategory,
-    kpi: "", target: "", deadline: "",
+    kpi: "", target: "", deadline: "", evidenceFile: null as string | null,
   });
 
   const handleProposeGoal = () => {
@@ -177,7 +177,7 @@ export default function EmployeePerformancePage() {
     };
     setGoals(prev => [g, ...prev]);
     setProposeOpen(false);
-    setNewGoal({ title: "", category: "FINANCIAL", kpi: "", target: "", deadline: "" });
+    setNewGoal({ title: "", category: "FINANCIAL", kpi: "", target: "", deadline: "", evidenceFile: null });
   };
 
   const allGoals = pendingGoal ? [pendingGoal, ...goals] : goals;
@@ -405,6 +405,25 @@ export default function EmployeePerformancePage() {
                   onChange={e => setNewGoal({ ...newGoal, deadline: e.target.value })}
                 />
               </div>
+            </div>
+            <div>
+              <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wide mb-2 block">
+                Supporting Document (Optional)
+              </label>
+              <button
+                type="button"
+                onClick={() => setNewGoal({ ...newGoal, evidenceFile: newGoal.evidenceFile ? null : "document.pdf" })}
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl border-2 border-dashed transition-colors
+                  ${newGoal.evidenceFile
+                    ? "border-primary bg-primary/5 text-primary"
+                    : "border-border bg-muted/20 text-muted-foreground hover:border-primary/50"}`}
+              >
+                <Upload className="h-4 w-4 shrink-0" />
+                <span className="text-sm font-semibold">
+                  {newGoal.evidenceFile ?? "Upload supporting document or evidence"}
+                </span>
+                {newGoal.evidenceFile && <Check className="h-4 w-4 ml-auto" />}
+              </button>
             </div>
             <Button className="w-full" onClick={handleProposeGoal} disabled={!newGoal.title.trim()}>
               Submit for Approval
