@@ -326,6 +326,9 @@ function AddUserPanel({ roles, onClose, onCreated }: Readonly<{
               {roles.map(r => <option key={r.role_id} value={r.role_id}>{r.role_name}</option>)}
             </select>
             {errors.role_id && <p className="text-xs text-red-500">{errors.role_id}</p>}
+            <p className="text-[11px] text-muted-foreground bg-muted/50 rounded-md px-3 py-2 mt-1">
+              <span className="font-semibold">Multiple roles for one person?</span> Each account supports one role. If the same person needs access under a different role (e.g., both HR Officer and Manager), create a separate account with a unique username and email per role.
+            </p>
           </div>
           {field("Department ID", "department_id", "text", "Optional")}
           {field("Start Date", "start_date", "date")}
